@@ -1,0 +1,27 @@
+/* Increase the base font size for the full Documenter site. */
+html.theme--documenter-light,
+html.theme--documenter-dark {
+  font-size: 20px !important;
+}
+
+article.content { counter-reset: fig; }
+figure.fig { margin: 12px 0; text-align: center; }
+figure.fig > figcaption { font-size: 0.95rem; color: inherit; margin-top: 6px; }
+figure.fig > figcaption::before {
+  counter-increment: fig;
+  content: "Figure " counter(fig) ". ";
+  font-weight: 600;
+}
+
+/* Widen main content on large screens while staying responsive. */
+#documenter .docs-main {
+  max-width: none !important;
+  width: 100% !important;
+}
+
+#documenter .docs-main > article {
+  width: min(1500px, 97vw) !important;
+  max-width: min(1500px, 97vw) !important;
+  margin-left: 0 !important;
+  margin-right: auto !important;
+}
